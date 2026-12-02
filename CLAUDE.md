@@ -11,8 +11,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   follow-up in the Gmail thread `1a22d6704fc69cd6`, both read directly on
   December 2. Kyle: add a sticky Book and tap-to-call on mobile. Willian wants it
   live by end of day December 2 and a reply when it is live.
-- Authorized result so far: Bryan asked for the build and a phone-width preview.
-  Commit, push, `npm run deploy` and any reply to Willian wait for Bryan's word.
+- Authorized result: Bryan asked for the build, reviewed the summary, then said
+  "Yes, deploy it" on December 2. No reply to Willian was sent by this chat.
 - Excluded: weight-loss page work, the soft-404 repair, booking-system changes,
   new service claims, Calendar changes and stakeholder messages.
 - Implementation checkpoint: new `src/components/MobileActionBar.astro`, rendered
@@ -32,13 +32,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   full scroll, the bar hides when the menu opens and returns when it closes,
   keyboard Tab reaches Call then Book with a visible 2px focus outline, and there
   were no console errors. The bar is present at 767px and absent at 768px.
-- Not checked: a physical phone, the live site, and any overlay that tag manager
-  might inject in production (the container references only Clarity and the
-  Facebook pixel). The site has no form fields, so no keyboard-overlap rule exists.
+- Publication: website commit `cd0631a` pushed to `main`; `npm run deploy`
+  published Cloudflare Pages deployment `0724d8f5` at
+  `https://0724d8f5.816-med-spa.pages.dev` on December 2, 2026.
+- Live verification passed at `https://www.816medspa.com/`: seven production
+  pages return HTTP 200 with the bar in their HTML. Built-in-browser check of
+  `/services/` at 375×812: both buttons 48px tall with the correct `tel:` and
+  JaneApp destinations, no horizontal overflow, bar hidden while the menu is
+  open, footer legal links clear of the bar at full scroll, no other fixed
+  overlays or iframes present, and no console errors.
+- Not checked: a physical phone. The site has no form fields, so no
+  keyboard-overlap rule exists. This is a scoped check, not a launch audit.
 - Portability: `ada-context resolve` still returns no match for this folder; the
   project is not registered in the shared workflow, so no shared begin/checkpoint
-  was recorded. `.claude/launch.json` is a local preview config and is untracked.
-- Status: built and locally verified; not committed, pushed or deployed.
+  was recorded. The deploy script requires a clean checkout, so the temporary
+  local preview config was removed rather than committed.
+- Status: complete, deployed and live-verified. No Calendar change or
+  stakeholder message was made by this chat. Any later documentation-only commit
+  does not change deployed assets.
 - Previous assignment (`2026-11-17/816-medspa/allee-team-update`) is complete,
   deployed and live-verified; see commits `5626e4f` and `2cf99e6`.
 
