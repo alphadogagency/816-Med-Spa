@@ -1,0 +1,66 @@
+---
+const appointmentUrl = "https://816medspa.janeapp.com/";
+const phoneDigits = "8165512322";
+const phoneDisplay = "816-551-2322";
+---
+
+<nav
+  aria-label="Book or call"
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-sage/20 bg-white shadow-[0_-4px_16px_rgba(50,43,33,0.08)] md:hidden print:hidden"
+  data-mobile-action-bar
+>
+  <div class="mobile-action-bar-inner mx-auto flex max-w-md gap-3 px-4 pt-2.5">
+    <a
+      href={`tel:${phoneDigits}`}
+      aria-label={`Call 816 Med Spa at ${phoneDisplay}`}
+      class="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-ink/60 bg-white px-3 font-sans-wide text-[11px] font-medium tracking-[0.2em] whitespace-nowrap text-ink uppercase transition hover:bg-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+    >
+      <svg
+        class="size-4 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"
+        ></path>
+      </svg>
+      Call
+    </a>
+    <a
+      href={appointmentUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex min-h-12 flex-[1.7] items-center justify-center rounded-full border border-ink bg-ink px-3 font-sans-wide text-[11px] font-medium tracking-[0.2em] whitespace-nowrap text-parchment uppercase transition hover:bg-espresso focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+    >
+      Book Appointment
+    </a>
+  </div>
+</nav>
+
+<style is:global>
+  .mobile-action-bar-inner {
+    padding-bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Matches the bar's md:hidden breakpoint. */
+  @media screen and (max-width: 767.98px) {
+    /* Reserve room so the bar never covers the footer or a focused element. */
+    body {
+      padding-bottom: calc(4.3125rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    html {
+      scroll-padding-bottom: 5.5rem;
+    }
+
+    /* The open mobile menu has its own Book button. */
+    body:has([data-mobile-menu]:not(.hidden)) [data-mobile-action-bar] {
+      display: none;
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import MobileActionBar from "../components/MobileActionBar.astro";
 
 interface Props {
   title: string;
@@ -91,6 +92,7 @@ const ogImageUrl = new URL(ogImage, canonicalUrl).href;
     <!-- End Google Tag Manager (noscript) -->
 
     <slot />
+    <MobileActionBar />
     <script is:inline>
       const revealElements = document.querySelectorAll("[data-reveal]");
 

@@ -2,67 +2,45 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Current assignment — November 17, 2026
+## Current assignment — December 2, 2026
 
-- Assignment: `2026-11-17/816-medspa/allee-team-update`.
-- Target: `https://www.816medspa.com/about-us/meet-the-team/` in this repository.
-- Authorized result: add Allee Hill, Licensed Esthetician, with the supplied full
-  three-paragraph bio and original headshot; remove Hailey's current staff entry;
-  commit/push the scoped update and publish through `npm run deploy`.
-- Source: Ashley Bosserman's November 16 “New Esthetician” email. The coordinator's
-  private source bundle is `daily-2026-11-16/816-medspa-allee/`: `source-email.txt`
-  is approved copy; `IMG_7570 (2).HEIC` is the actual supplied headshot. Preserve
-  originals outside this website repository; the signature logo is not a headshot.
-- Preserve all other staff, historical testimonial quotations, design, forms and
-  integrations. Previous privacy/accessibility work is complete. Automatic
-  deployment repair, calendar changes and stakeholder messages are excluded.
-- Standards: ADA Design and Build Standard v1.1 and Web Launch Checklist reviewed
-  2026-10-19 (maintained references in `AGENTS.md`). Apply content accuracy, image
-  optimization/alt text, affected layout/accessibility and link checks only.
-- Initial checkpoint: local/remote `main` matched `c9731a5` and checkout was clean.
-  Source bio and original photo are accessible. Current staff entry found only on
-  the team page; other Hailey mentions are historical testimonials and stay intact.
-- Portability: installation receipt and shared registry checked. This project is
-  not registered in the shared workflow; no cross-provider readiness is claimed.
-  Shared-library registration is outside this scoped staff change.
-- Completion criteria: exact three-paragraph bio, correct supplied portrait,
-  unchanged other staff, no Hailey staff card, successful build/check, responsive
-  browser review where available, and live page/image verification after deploy.
-- Implementation checkpoint: Allee replaces Hailey in the existing staff layout;
-  all three source paragraphs match verbatim. The other three staff entries and
-  historical testimonials are byte-for-byte unchanged. The portrait was rotated
-  from EXIF orientation, cropped to 4:5, resized to 960×1200, and exported as a
-  49,994-byte WebP with no EXIF metadata; alt text is the supplied “Allee Hill”.
-- Checks: `npm run astro check` passed (46 files, no errors/warnings/hints),
-  `npm run build` passed (106 pages), and `git diff --check` passed. Preview page
-  and image are served at `http://127.0.0.1:4341/about-us/meet-the-team/`.
-  All 86 unique internal page destinations in the rendered page returned HTTP 200;
-  the booking destination remains `https://816medspa.janeapp.com/`. The served
-  portrait bytes match the prepared asset. These are scoped checks, not a launch audit.
-- Browser access recovered after opening this chat. Coordinator owns responsive
-  preview and live browser review; this chat remains the sole code editor.
-- Coordinator's built-in-browser review passed at 1440×1000, 1024×900, and
-  390×844: upright/correct portrait crop, readable full bio, correct title, and no
-  Hailey staff entry. Evidence is in the private coordinator record under
-  `daily-2026-11-17/816-medspa/{desktop-preview,tablet-preview,mobile-photo-preview,mobile-bio-preview}.jpg`.
-  At 390px, an existing offscreen reveal/backplate creates 399px document width;
-  the coordinator reproduced the same result on the pre-edit live page. Allee's
-  settled content fits. Leave this unrelated existing behavior unchanged.
-- Publication: website commit `5626e4f` pushed to `main`; `npm run deploy`
-  successfully published Cloudflare Pages deployment `8f6f46bc` at
-  `https://8f6f46bc.816-med-spa.pages.dev` on November 17, 2026.
-- Live HTTP verification passed at the production team URL: all three bio
-  paragraphs, Licensed Esthetician title, factual image alt, other staff present,
-  no Hailey staff entry, and exact optimized portrait bytes.
-- Coordinator's final live IAB check passed: Sydney, Allee, Jessica and Ashley
-  headings present; Hailey absent; portrait loaded at 960×1200; all three Allee bio
-  paragraphs rendered, including the final paragraph at settled opacity 1. Live
-  evidence: private coordinator `daily-2026-11-17/816-medspa/live-desktop.jpg`.
-  Viewport overrides reset. No physical-device or whole-site compliance claim.
-- Status: complete, deployed and live-verified. No Calendar or external stakeholder
-  messages sent by this project chat. The publication
-  above is the website change; any later documentation-only checkpoint does not
-  change deployed assets.
+- Assignment: ADA Calendar work item `a4a471c5-b17e-4866-97b0-d41ff2d90504`,
+  "816: mobile Book and tap-to-call buttons", booked December 2, 11:00–11:30 AM
+  Eastern, due end of day.
+- Source: Kyle O'Connor's November 30 reply (item 6) and Willian Dos Santos's
+  follow-up in the Gmail thread `1a22d6704fc69cd6`, both read directly on
+  December 2. Kyle: add a sticky Book and tap-to-call on mobile. Willian wants it
+  live by end of day December 2 and a reply when it is live.
+- Authorized result so far: Bryan asked for the build and a phone-width preview.
+  Commit, push, `npm run deploy` and any reply to Willian wait for Bryan's word.
+- Excluded: weight-loss page work, the soft-404 repair, booking-system changes,
+  new service claims, Calendar changes and stakeholder messages.
+- Implementation checkpoint: new `src/components/MobileActionBar.astro`, rendered
+  once from `BaseLayout.astro` after the page slot, so all 106 built pages carry
+  it. Below 768px it is a fixed bottom bar with Call (`tel:8165512322`,
+  accessible name "Call 816 Med Spa at 816-551-2322") and Book Appointment
+  (`https://816medspa.janeapp.com/`, new tab, same as the header). It is hidden
+  at 768px and wider, in print, and while the mobile menu is open (the menu has
+  its own Book button). The body gets matching bottom padding below 768px so the
+  footer is never covered. No JavaScript was added; existing values were reused.
+- Checks: `npm run astro check` passed (47 files, no errors/warnings/hints),
+  `npm run build` passed (106 pages), `git diff --check` passed, and the booking
+  destination returned HTTP 200 (nothing was submitted).
+- Built-in-browser review of the local build passed at 375×812 and 320×640:
+  both buttons are 48px tall with no clipped text, no horizontal overflow, the
+  footer's Privacy Policy and Accessibility Statement links sit above the bar at
+  full scroll, the bar hides when the menu opens and returns when it closes,
+  keyboard Tab reaches Call then Book with a visible 2px focus outline, and there
+  were no console errors. The bar is present at 767px and absent at 768px.
+- Not checked: a physical phone, the live site, and any overlay that tag manager
+  might inject in production (the container references only Clarity and the
+  Facebook pixel). The site has no form fields, so no keyboard-overlap rule exists.
+- Portability: `ada-context resolve` still returns no match for this folder; the
+  project is not registered in the shared workflow, so no shared begin/checkpoint
+  was recorded. `.claude/launch.json` is a local preview config and is untracked.
+- Status: built and locally verified; not committed, pushed or deployed.
+- Previous assignment (`2026-11-17/816-medspa/allee-team-update`) is complete,
+  deployed and live-verified; see commits `5626e4f` and `2cf99e6`.
 
 ## What this is
 
@@ -95,6 +73,7 @@ The repository moved to `alphadogagency/816-Med-Spa`, but Cloudflare's old Git c
 - **Custom color tokens** (use these, not raw hex): `sage`, `lavender`, `cream`, `bone`, `parchment`, `ink`, `espresso`, `gold`. **Font utility classes**: `font-display`, `font-body`, `font-serif-italic`, `font-sans-wide`, `font-dm-sans`, `font-script`. Headings get the display serif (italic, weight 300) automatically via the base layer.
 - **Scroll-reveal animations**: add `data-reveal` (or `data-reveal="fade-left"` / `"fade-right"`) to any element to fade/slide it in on scroll. Stagger with inline `style="--reveal-delay: 120ms"`. The observer logic lives in `BaseLayout.astro` and respects `prefers-reduced-motion`.
 - **Interactive components** (e.g. `SiteHeader`) put behavior in an Astro `<script>` tag using `data-*` attributes as hooks (`data-site-header`, `data-mobile-menu`, etc.), not framework state. The header is scroll-aware: transparent/light over the hero, switches to a solid white/dark state on scroll via `setHeaderAtTop()` toggling classes.
+- **Mobile action bar**: `MobileActionBar.astro` is rendered once in `BaseLayout.astro` and shows a fixed Call / Book Appointment bar below 768px. It reserves bottom padding on `body` at that width; keep that padding in step with the bar's height if either changes.
 - **External booking link**: appointments go to `https://816medspa.janeapp.com/` (JaneApp). It appears as the "Request An Appointment" CTA in the header (and elsewhere) — reuse this URL rather than inventing one.
 - **Images**: local assets in `public/images/` (condition SVG icons under `public/images/conditions/`); some section imagery is pulled from Unsplash via a small `unsplash(id)` helper in the component frontmatter.
 
