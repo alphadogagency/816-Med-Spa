@@ -13,8 +13,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   reply on that thread; his December 3 follow-up in thread `1a22d6704fc69cd6`
   does not mention it. Both checked December 4.
 - Authorization: Bryan asked on December 4 to review the task and execute it if
-  straightforward. The build and local verification were done under that
-  instruction. Committing, pushing and `npm run deploy` wait for his go-ahead.
+  straightforward, reviewed the summary, then said "Yes, deploy it" the same
+  day. No Calendar update or message to Willian was made by this chat.
 - Excluded: redirecting unknown URLs to the homepage, a legacy-URL redirect map,
   automatic-deployment repair, weight-loss page work, Calendar changes and
   stakeholder messages.
@@ -41,16 +41,32 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   horizontal overflow, one `h1`, buttons at least 48px tall, the mobile action
   bar present below 768px with the footer legal links clear of it, and no
   console errors other than the expected 404 for the page request itself.
-- Rollback point: commit `a044248` and Cloudflare Pages deployment `0724d8f5`.
-- Not yet done: commit, push, production deploy and live verification. Not
-  checked: a physical phone. This is a scoped check, not a launch audit.
-- Out-of-scope note for Bryan: once live, any old address that only "worked"
+- Publication: website commit `d303247` pushed to `main`; `npm run deploy`
+  published Cloudflare Pages deployment `aae272d7` at
+  `https://aae272d7.816-med-spa.pages.dev` on December 4, 2026. Rollback point:
+  commit `a044248` and deployment `0724d8f5`.
+- Live verification passed at `https://www.816medspa.com/` on December 4:
+  `/this-page-does-not-exist-xyz`, `/services/not-a-real-service/`, `/a/b/c/d`
+  and `/nope.png` return HTTP 404 with the "Page Not Found" page (before the
+  change each returned the homepage with 200). All 106 sitemap URLs,
+  `/sitemap.xml`, `/robots.txt` and `/logo.png` return 200; `/contact-us` still
+  308s to `/contact-us/`; the apex still 301s to `www` with the path kept, so
+  `https://816medspa.com/made-up-url` ends at a 404. The live 404 page carries
+  `noindex`, no canonical, and the existing GTM container. Built-in-browser
+  check at 375×812 and 1440×900: no horizontal overflow, footer legal links
+  clear of the mobile action bar, Book Appointment points to JaneApp, and no
+  console errors.
+- Not checked: a physical phone, and Search Console (no recrawl or indexing
+  request was made). This is a scoped check, not a launch audit.
+- Out-of-scope note for Bryan: now that this is live, any old address that only "worked"
   because of the homepage fallback will return 404. The repository has no
   redirect map for the previous website's URLs.
 - Portability: `ada-context resolve --folder` returns no match for this folder;
   the project is not registered in the shared workflow, so no shared
   begin/checkpoint was recorded. The deploy script requires a clean checkout, so
   the temporary local preview config was removed.
+- Status: complete, deployed and live-verified. Any later documentation-only
+  commit does not change deployed assets.
 - Previous assignment (ADA item `a4a471c5-b17e-4866-97b0-d41ff2d90504`, mobile
   Book and tap-to-call bar, December 2) is complete, deployed and live-verified;
   see commits `cd0631a` and `a044248`. The one before it
