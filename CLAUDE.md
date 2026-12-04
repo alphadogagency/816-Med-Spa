@@ -2,56 +2,60 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Current assignment — December 2, 2026
+## Current assignment — December 4, 2026
 
-- Assignment: ADA Calendar work item `a4a471c5-b17e-4866-97b0-d41ff2d90504`,
-  "816: mobile Book and tap-to-call buttons", booked December 2, 11:00–11:30 AM
-  Eastern, due end of day.
-- Source: Kyle O'Connor's November 30 reply (item 6) and Willian Dos Santos's
-  follow-up in the Gmail thread `1a22d6704fc69cd6`, both read directly on
-  December 2. Kyle: add a sticky Book and tap-to-call on mobile. Willian wants it
-  live by end of day December 2 and a reply when it is live.
-- Authorized result: Bryan asked for the build, reviewed the summary, then said
-  "Yes, deploy it" on December 2. No reply to Willian was sent by this chat.
-- Excluded: weight-loss page work, the soft-404 repair, booking-system changes,
-  new service claims, Calendar changes and stakeholder messages.
-- Implementation checkpoint: new `src/components/MobileActionBar.astro`, rendered
-  once from `BaseLayout.astro` after the page slot, so all 106 built pages carry
-  it. Below 768px it is a fixed bottom bar with Call (`tel:8165512322`,
-  accessible name "Call 816 Med Spa at 816-551-2322") and Book Appointment
-  (`https://816medspa.janeapp.com/`, new tab, same as the header). It is hidden
-  at 768px and wider, in print, and while the mobile menu is open (the menu has
-  its own Book button). The body gets matching bottom padding below 768px so the
-  footer is never covered. No JavaScript was added; existing values were reused.
-- Checks: `npm run astro check` passed (47 files, no errors/warnings/hints),
-  `npm run build` passed (106 pages), `git diff --check` passed, and the booking
-  destination returned HTTP 200 (nothing was submitted).
-- Built-in-browser review of the local build passed at 375×812 and 320×640:
-  both buttons are 48px tall with no clipped text, no horizontal overflow, the
-  footer's Privacy Policy and Accessibility Statement links sit above the bar at
-  full scroll, the bar hides when the menu opens and returns when it closes,
-  keyboard Tab reaches Call then Book with a visible 2px focus outline, and there
-  were no console errors. The bar is present at 767px and absent at 768px.
-- Publication: website commit `cd0631a` pushed to `main`; `npm run deploy`
-  published Cloudflare Pages deployment `0724d8f5` at
-  `https://0724d8f5.816-med-spa.pages.dev` on December 2, 2026.
-- Live verification passed at `https://www.816medspa.com/`: seven production
-  pages return HTTP 200 with the bar in their HTML. Built-in-browser check of
-  `/services/` at 375×812: both buttons 48px tall with the correct `tel:` and
-  JaneApp destinations, no horizontal overflow, bar hidden while the menu is
-  open, footer legal links clear of the bar at full scroll, no other fixed
-  overlays or iframes present, and no console errors.
-- Not checked: a physical phone. The site has no form fields, so no
-  keyboard-overlap rule exists. This is a scoped check, not a launch audit.
-- Portability: `ada-context resolve` still returns no match for this folder; the
-  project is not registered in the shared workflow, so no shared begin/checkpoint
-  was recorded. The deploy script requires a clean checkout, so the temporary
-  local preview config was removed rather than committed.
-- Status: complete, deployed and live-verified. No Calendar change or
-  stakeholder message was made by this chat. Any later documentation-only commit
-  does not change deployed assets.
-- Previous assignment (`2026-11-17/816-medspa/allee-team-update`) is complete,
-  deployed and live-verified; see commits `5626e4f` and `2cf99e6`.
+- Assignment: ADA Calendar work item `ecd949ad-6c67-4dd0-a6bc-ec64504540d4`,
+  "816: return real 404s for unknown URLs", booked December 4, 3:30–4:30 PM
+  Eastern.
+- Source: Willian Dos Santos's November 30 email, item 6 (Gmail message
+  `1a22d39140917f2b`, thread `1a209c6a1323140c`): any made-up URL on
+  816medspa.com returns the homepage with a 200; he wants real 404s. No newer
+  reply on that thread; his December 3 follow-up in thread `1a22d6704fc69cd6`
+  does not mention it. Both checked December 4.
+- Authorization: Bryan asked on December 4 to review the task and execute it if
+  straightforward. The build and local verification were done under that
+  instruction. Committing, pushing and `npm run deploy` wait for his go-ahead.
+- Excluded: redirecting unknown URLs to the homepage, a legacy-URL redirect map,
+  automatic-deployment repair, weight-loss page work, Calendar changes and
+  stakeholder messages.
+- Cause, confirmed on the live site December 4: the build had no `404.html`, so
+  Cloudflare Pages treated the site as a single-page app and served
+  `index.html` with HTTP 200 for every unmatched path (`/this-page-does-not-exist-xyz`,
+  `/services/not-a-real-service/`, `/a/b/c/d`, `/nope.png` all returned the
+  homepage). There is no `_redirects` file. Apex and `http://` already 301 to
+  `https://www.816medspa.com/` with the path kept.
+- Implementation checkpoint: new `src/pages/404.astro` (builds to
+  `dist/404.html`) using the existing header, footer, espresso page-title band
+  and tokens: "Page Not Found", Back to Home, Book Appointment (JaneApp, new
+  tab), six links to key sections and the phone number. `BaseLayout.astro` gained
+  an optional `noindex` prop that emits `<meta name="robots" content="noindex">`
+  and omits the canonical and `og:url`; only the 404 page uses it. The page is
+  not in the sitemap.
+- Checks: `npm run astro check` passed (48 files, no errors/warnings/hints) and
+  `npm run build` passed (107 pages: the previous 106 plus the 404 page).
+- Local verification with `wrangler pages dev dist` (Cloudflare's Pages
+  emulator): four made-up paths returned HTTP 404 with the new page; all 106
+  sitemap URLs, `/sitemap.xml`, `/robots.txt` and `/logo.png` returned 200;
+  `/contact-us` still 308s to `/contact-us/`; all 92 internal links on the 404
+  page resolve. Built-in-browser review at 1440, 768, 375 and 320 wide: no
+  horizontal overflow, one `h1`, buttons at least 48px tall, the mobile action
+  bar present below 768px with the footer legal links clear of it, and no
+  console errors other than the expected 404 for the page request itself.
+- Rollback point: commit `a044248` and Cloudflare Pages deployment `0724d8f5`.
+- Not yet done: commit, push, production deploy and live verification. Not
+  checked: a physical phone. This is a scoped check, not a launch audit.
+- Out-of-scope note for Bryan: once live, any old address that only "worked"
+  because of the homepage fallback will return 404. The repository has no
+  redirect map for the previous website's URLs.
+- Portability: `ada-context resolve --folder` returns no match for this folder;
+  the project is not registered in the shared workflow, so no shared
+  begin/checkpoint was recorded. The deploy script requires a clean checkout, so
+  the temporary local preview config was removed.
+- Previous assignment (ADA item `a4a471c5-b17e-4866-97b0-d41ff2d90504`, mobile
+  Book and tap-to-call bar, December 2) is complete, deployed and live-verified;
+  see commits `cd0631a` and `a044248`. The one before it
+  (`2026-11-17/816-medspa/allee-team-update`) is also complete; see `5626e4f`
+  and `2cf99e6`.
 
 ## What this is
 

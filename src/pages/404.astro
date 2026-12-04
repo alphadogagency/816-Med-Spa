@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+// Astro builds this file to /404.html. Cloudflare Pages serves it with an
+// HTTP 404 status for any path that has no matching file; without it, Pages
+// falls back to the homepage with a 200.
+const appointmentUrl = "https://816medspa.janeapp.com/";
+
+const keyPages = [
+  { href: "/treatments/", label: "Treatments", note: "Browse every treatment we offer" },
+  { href: "/concerns/", label: "Concerns", note: "Start with what you would like to address" },
+  { href: "/memberships/", label: "Memberships", note: "See our membership options" },
+  { href: "/gallery/", label: "Gallery", note: "View our gallery" },
+  { href: "/about-us/meet-the-team/", label: "Meet the Team", note: "Get to know who you will see" },
+  { href: "/contact-us/", label: "Contact", note: "Hours, address and phone" },
+];
+---
+
+<BaseLayout
+  title="Page Not Found | 816 Med Spa Kansas City"
+  description="The page you were looking for could not be found. Use the links on this page to find treatments, concerns, memberships and contact details for 816 Med Spa."
+  canonical="https://www.816medspa.com/"
+  noindex
+>
+  <SiteHeader />
+  <main>
+    <section class="bg-espresso px-6 pt-44 pb-16 text-center text-parchment sm:pb-20 lg:pt-72">
+      <p class="font-sans-wide text-[11px] font-medium tracking-[0.28em] text-parchment/70 uppercase">
+        Error 404
+      </p>
+      <h1 class="mx-auto mt-5 max-w-6xl text-5xl leading-tight sm:text-7xl lg:text-8xl">Page Not Found</h1>
+      <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-parchment/80">
+        The page you were looking for may have moved or no longer exists. The links below will take you
+        to the main parts of our site.
+      </p>
+      <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a
+          href="/"
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-parchment px-9 py-3 text-base font-medium text-ink transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-parchment"
+        >
+          Back to Home
+        </a>
+        <a
+          href={appointmentUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-12 items-center justify-center rounded-full border border-parchment/70 px-9 py-3 text-base font-medium text-parchment transition hover:bg-parchment hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-parchment"
+        >
+          Book Appointment
+        </a>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-5xl px-6 py-14 text-ink sm:px-8 sm:py-20" aria-labelledby="not-found-links">
+      <h2 id="not-found-links" class="text-center text-4xl leading-tight sm:text-5xl">Where would you like to go?</h2>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {keyPages.map((page) => (
+          <li>
+            <a
+              href={page.href}
+              class="group flex h-full flex-col rounded-lg border border-sage/30 bg-white px-6 py-5 transition hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            >
+              <span class="font-display text-2xl leading-snug italic">{page.label}</span>
+              <span class="mt-1 text-sm leading-relaxed text-ink/75">{page.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-10 text-center text-base leading-relaxed text-ink/80">
+        Prefer to talk to us? Call
+        <a
+          href="tel:8165512322"
+          class="underline underline-offset-4 transition hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          >816-551-2322</a
+        >.
+      </p>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
