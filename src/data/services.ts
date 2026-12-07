@@ -361,7 +361,7 @@ export const services: Service[] = [
     intro: "A medically guided weight-loss program designed for women.",
     description: [
       "Our weight-loss program for women combines clinical guidance with modern therapies tailored to female metabolism and hormones.",
-      "We support sustainable results with personalized plans, ongoing monitoring, and care focused on how you feel as much as the number on the scale.",
+      "We offer personalized plans, ongoing monitoring, and care focused on how you feel as much as the number on the scale.",
     ],
   },
   {
@@ -372,8 +372,8 @@ export const services: Service[] = [
     image: "/images/branding/weight-loss-men.jpg",
     intro: "A medically guided weight-loss program designed for men.",
     description: [
-      "Our weight-loss program for men pairs clinical oversight with effective, modern therapies to help you lose weight and keep it off.",
-      "Personalized plans and ongoing support help you build lasting habits while improving energy, strength, and overall health.",
+      "Our weight-loss program for men pairs clinical oversight with modern therapies.",
+      "Personalized plans and ongoing support help you build lasting habits.",
     ],
   },
   {

@@ -574,7 +574,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   "weight-loss-women": {
     benefits: [
       "Physician-guided, personalized program",
-      "Sustainable, lasting results",
       "Addresses hormones and metabolism",
       "Ongoing support and monitoring",
     ],
@@ -591,31 +590,26 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       },
       {
         q: "Will I keep the weight off?",
-        a: "Our focus is on sustainable habits and ongoing support to help maintain your results.",
+        a: "Our focus is on sustainable habits and ongoing support.",
       },
     ],
   },
   "weight-loss-men": {
     benefits: [
-      "Physician-guided, effective program",
-      "Supports energy and strength",
+      "Physician-guided program",
       "Personalized to your metabolism",
       "Ongoing monitoring and support",
     ],
     howItWorks: [
       "A consultation and health assessment",
-      "A tailored plan with proven therapies",
+      "A tailored plan",
       "Regular progress check-ins",
       "Adjustments as you progress",
     ],
     faqs: [
       {
-        q: "How quickly will I see results?",
-        a: "Many clients see steady progress within the first weeks, guided by a sustainable, medical approach.",
-      },
-      {
         q: "Is it safe?",
-        a: "Yes — the program is medically supervised and customized to your health throughout.",
+        a: "The program is medically supervised and customized to your health throughout.",
       },
     ],
   },

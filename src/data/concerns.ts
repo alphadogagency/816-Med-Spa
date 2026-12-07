@@ -416,7 +416,7 @@ export const concerns: Concern[] = [
     intro: "Stubborn weight addressed with medically guided, sustainable programs.",
     description: [
       "Unwanted weight gain can stem from hormones, metabolism, stress, and lifestyle — and it often resists diet and exercise alone.",
-      "Our medical weight-loss programs combine clinical guidance, modern therapies, and personalized support to help you reach and maintain a healthy weight.",
+      "Our medical weight-loss programs combine clinical guidance, modern therapies, and personalized support.",
     ],
     treatments: ["Medical Weight Loss", "Hormone Replacement Therapy", "Peptide Therapy"],
   },
