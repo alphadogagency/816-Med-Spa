@@ -2,76 +2,64 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Current assignment — December 4, 2026
+## Current assignment — December 7, 2026
 
-- Assignment: ADA Calendar work item `ecd949ad-6c67-4dd0-a6bc-ec64504540d4`,
-  "816: return real 404s for unknown URLs", booked December 4, 3:30–4:30 PM
-  Eastern.
-- Source: Willian Dos Santos's November 30 email, item 6 (Gmail message
-  `1a22d39140917f2b`, thread `1a209c6a1323140c`): any made-up URL on
-  816medspa.com returns the homepage with a 200; he wants real 404s. No newer
-  reply on that thread; his December 3 follow-up in thread `1a22d6704fc69cd6`
-  does not mention it. Both checked December 4.
-- Authorization: Bryan asked on December 4 to review the task and execute it if
-  straightforward, reviewed the summary, then said "Yes, deploy it" the same
-  day. No Calendar update or message to Willian was made by this chat.
-- Excluded: redirecting unknown URLs to the homepage, a legacy-URL redirect map,
-  automatic-deployment repair, weight-loss page work, Calendar changes and
-  stakeholder messages.
-- Cause, confirmed on the live site December 4: the build had no `404.html`, so
-  Cloudflare Pages treated the site as a single-page app and served
-  `index.html` with HTTP 200 for every unmatched path (`/this-page-does-not-exist-xyz`,
-  `/services/not-a-real-service/`, `/a/b/c/d`, `/nope.png` all returned the
-  homepage). There is no `_redirects` file. Apex and `http://` already 301 to
-  `https://www.816medspa.com/` with the path kept.
-- Implementation checkpoint: new `src/pages/404.astro` (builds to
-  `dist/404.html`) using the existing header, footer, espresso page-title band
-  and tokens: "Page Not Found", Back to Home, Book Appointment (JaneApp, new
-  tab), six links to key sections and the phone number. `BaseLayout.astro` gained
-  an optional `noindex` prop that emits `<meta name="robots" content="noindex">`
-  and omits the canonical and `og:url`; only the 404 page uses it. The page is
-  not in the sitemap.
-- Checks: `npm run astro check` passed (48 files, no errors/warnings/hints) and
-  `npm run build` passed (107 pages: the previous 106 plus the 404 page).
-- Local verification with `wrangler pages dev dist` (Cloudflare's Pages
-  emulator): four made-up paths returned HTTP 404 with the new page; all 106
-  sitemap URLs, `/sitemap.xml`, `/robots.txt` and `/logo.png` returned 200;
-  `/contact-us` still 308s to `/contact-us/`; all 92 internal links on the 404
-  page resolve. Built-in-browser review at 1440, 768, 375 and 320 wide: no
-  horizontal overflow, one `h1`, buttons at least 48px tall, the mobile action
-  bar present below 768px with the footer legal links clear of it, and no
-  console errors other than the expected 404 for the page request itself.
-- Publication: website commit `d303247` pushed to `main`; `npm run deploy`
-  published Cloudflare Pages deployment `aae272d7` at
-  `https://aae272d7.816-med-spa.pages.dev` on December 4, 2026. Rollback point:
-  commit `a044248` and deployment `0724d8f5`.
-- Live verification passed at `https://www.816medspa.com/` on December 4:
-  `/this-page-does-not-exist-xyz`, `/services/not-a-real-service/`, `/a/b/c/d`
-  and `/nope.png` return HTTP 404 with the "Page Not Found" page (before the
-  change each returned the homepage with 200). All 106 sitemap URLs,
-  `/sitemap.xml`, `/robots.txt` and `/logo.png` return 200; `/contact-us` still
-  308s to `/contact-us/`; the apex still 301s to `www` with the path kept, so
-  `https://816medspa.com/made-up-url` ends at a 404. The live 404 page carries
-  `noindex`, no canonical, and the existing GTM container. Built-in-browser
-  check at 375×812 and 1440×900: no horizontal overflow, footer legal links
-  clear of the mobile action bar, Book Appointment points to JaneApp, and no
-  console errors.
-- Not checked: a physical phone, and Search Console (no recrawl or indexing
-  request was made). This is a scoped check, not a launch audit.
-- Out-of-scope note for Bryan: now that this is live, any old address that only "worked"
-  because of the homepage fallback will return 404. The repository has no
-  redirect map for the previous website's URLs.
-- Portability: `ada-context resolve --folder` returns no match for this folder;
-  the project is not registered in the shared workflow, so no shared
-  begin/checkpoint was recorded. The deploy script requires a clean checkout, so
-  the temporary local preview config was removed.
-- Status: complete, deployed and live-verified. Any later documentation-only
-  commit does not change deployed assets.
-- Previous assignment (ADA item `a4a471c5-b17e-4866-97b0-d41ff2d90504`, mobile
-  Book and tap-to-call bar, December 2) is complete, deployed and live-verified;
-  see commits `cd0631a` and `a044248`. The one before it
-  (`2026-11-17/816-medspa/allee-team-update`) is also complete; see `5626e4f`
-  and `2cf99e6`.
+- Assignment: ADA Calendar work item `a3249366-d4c1-4d71-ab61-717574c7347e`,
+  "816: weight-loss content draft for provider review", booked December 7,
+  4–5 PM Eastern.
+- Source: Gmail thread `1a23dc581c30bae4`, "816 weight loss pages: what we need
+  to update". Kyle OConnor's December 4 replies (messages `1a241d41ed67a41d`
+  and `1a2429d96fd9a2fa`) set the scope: pull wording that promises a result, a
+  timeline or safety from the weight-loss pages by end of day December 7
+  without waiting for Willian's replacement copy; keep Peptide Therapy listed
+  by name everywhere; send Kyle and Willian a before and after of every changed
+  line. No newer message on the thread as of December 7.
+- Authorization: Bryan said "Yes, edit now", reviewed the before and after,
+  then said "Yes, deploy" on December 7. No Calendar update and no message to
+  Kyle or Willian was made by this chat.
+- Changes (commit `3d514ed`, data files only):
+  - `/services/weight-loss-women/`: removed the "Sustainable, lasting results"
+    benefit; "We support sustainable results with personalized plans…" now
+    starts "We offer personalized plans…"; the "Will I keep the weight off?"
+    answer ends at "…sustainable habits and ongoing support."
+  - `/services/weight-loss-men/`: "Physician-guided, effective program" is now
+    "Physician-guided program"; removed the "Supports energy and strength"
+    benefit; "A tailored plan with proven therapies" is now "A tailored plan";
+    the description now reads "…pairs clinical oversight with modern
+    therapies." and "…help you build lasting habits."; removed the "How quickly
+    will I see results?" question; "Is it safe?" no longer starts with "Yes —".
+  - `/concerns/weight-gain/`: the description now ends at "…and personalized
+    support." (dropped "to help you reach and maintain a healthy weight").
+- Left as is: "Physician-guided" and "medically supervised" (Kyle is confirming
+  with the client), every Peptide Therapy listing, the membership perk and
+  Sydney's bio. Gallery and testimonials needed no change. "We offer" and
+  keeping "lasting habits" were this chat's wording choices, shown to Bryan
+  before deploy.
+- Checks: `npm run astro check` passed (48 files, no errors) and `npm run build`
+  passed (107 pages); no removed phrase remains anywhere in `dist`. Local
+  browser look at the men's page only, one desktop width.
+- Publication: pushed to `main`; `npm run deploy` published Cloudflare Pages
+  deployment `81c8aa70` at `https://81c8aa70.816-med-spa.pages.dev` on
+  December 7, 2026. Rollback point: commit `f7a937e` and deployment `aae272d7`.
+- Live verification passed at `https://www.816medspa.com/` on December 7: the
+  three pages return 200, contain none of the removed phrases and show the new
+  wording; `/`, `/services/` and `/gallery/` return 200 and a made-up URL still
+  returns 404. Checked by fetching the HTML, not in a browser or on a phone.
+- Still open: Willian's replacement copy, to go in once Kyle approves it; the
+  before-and-after email to Kyle and Willian (not drafted or sent); medication
+  names stay off until the client's provider gives a written yes. Similar
+  outcome wording on other services ("Clinically proven for hyperhidrosis",
+  "permanently reduce hair") is outside this task and unchanged.
+- Portability: `ada-context resolve --folder` returns no match for this folder,
+  so no shared begin/checkpoint was recorded.
+- Status: December 7 portion deployed and live-verified; the task stays open
+  for the replacement copy.
+- Previous assignments, all complete, deployed and live-verified: real 404s for
+  unknown URLs (ADA item `ecd949ad-6c67-4dd0-a6bc-ec64504540d4`, December 4,
+  commits `d303247` and `f7a937e`; unknown URLs now return 404 and the
+  repository has no redirect map for the previous website's URLs); mobile Book
+  and tap-to-call bar (`a4a471c5-b17e-4866-97b0-d41ff2d90504`, commits
+  `cd0631a` and `a044248`); Allee team update (`5626e4f` and `2cf99e6`).
 
 ## What this is
 
