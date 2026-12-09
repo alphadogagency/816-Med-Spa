@@ -2,11 +2,13 @@
 interface Props {
   // Background utility for the section (to fit the page's alternating rhythm).
   class?: string;
+  // Card titles to leave out on this page (e.g. the weight-loss service pages).
+  omit?: string[];
 }
 
-const { class: className = "bg-bone" } = Astro.props;
+const { class: className = "bg-bone", omit = [] } = Astro.props;
 
-const reasons = [
+const allReasons = [
   {
     title: "Physician-Led Care",
     description:
@@ -23,6 +25,9 @@ const reasons = [
       "We believe the best results are the ones no one can quite place. Our refined, balanced approach enhances your natural beauty.",
   },
 ];
+
+const reasons = allReasons.filter((reason) => !omit.includes(reason.title));
+const gridCols = reasons.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
 ---
 
 <section class={`${className} py-20 lg:py-28`}>
@@ -44,7 +49,7 @@ const reasons = [
         </h2>
       </div>
 
-      <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <div class={`mt-12 grid gap-6 ${gridCols}`}>
         {reasons.map((reason, i) => (
           <div
             class="rounded-lg border border-sage/20 bg-white p-7 shadow-sm sm:p-8"

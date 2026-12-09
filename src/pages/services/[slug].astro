@@ -18,6 +18,11 @@ export function getStaticPaths() {
 const { service } = Astro.props;
 const janeAppUrl = "https://816medspa.janeapp.com/";
 
+// The weight-loss pages leave out the aesthetics-focused "Natural-Looking Results" card.
+const whyOmit = ["weight-loss-women", "weight-loss-men"].includes(service.slug)
+  ? ["Natural-Looking Results"]
+  : [];
+
 const galleryResults = {
   ipl: {
     image: "/images/gallery/ipl.png",
@@ -272,7 +277,7 @@ const bgOf = (key: string) =>
     )}
 
     {/* Why 816 */}
-    <WhyChoose816 class={bgOf("why")} />
+    <WhyChoose816 class={bgOf("why")} omit={whyOmit} />
 
     {/* FAQ */}
     {detail && detail.faqs.length > 0 && (
