@@ -2,59 +2,49 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Current assignment — December 7, 2026
+## Current assignment — December 9, 2026
 
-- Assignment: ADA Calendar work item `a3249366-d4c1-4d71-ab61-717574c7347e`,
-  "816: weight-loss content draft for provider review", booked December 7,
-  4–5 PM Eastern.
-- Source: Gmail thread `1a23dc581c30bae4`, "816 weight loss pages: what we need
-  to update". Kyle OConnor's December 4 replies (messages `1a241d41ed67a41d`
-  and `1a2429d96fd9a2fa`) set the scope: pull wording that promises a result, a
-  timeline or safety from the weight-loss pages by end of day December 7
-  without waiting for Willian's replacement copy; keep Peptide Therapy listed
-  by name everywhere; send Kyle and Willian a before and after of every changed
-  line. No newer message on the thread as of December 7.
-- Authorization: Bryan said "Yes, edit now", reviewed the before and after,
-  then said "Yes, deploy" on December 7. No Calendar update and no message to
-  Kyle or Willian was made by this chat.
-- Changes (commit `3d514ed`, data files only):
-  - `/services/weight-loss-women/`: removed the "Sustainable, lasting results"
-    benefit; "We support sustainable results with personalized plans…" now
-    starts "We offer personalized plans…"; the "Will I keep the weight off?"
-    answer ends at "…sustainable habits and ongoing support."
-  - `/services/weight-loss-men/`: "Physician-guided, effective program" is now
-    "Physician-guided program"; removed the "Supports energy and strength"
-    benefit; "A tailored plan with proven therapies" is now "A tailored plan";
-    the description now reads "…pairs clinical oversight with modern
-    therapies." and "…help you build lasting habits."; removed the "How quickly
-    will I see results?" question; "Is it safe?" no longer starts with "Yes —".
-  - `/concerns/weight-gain/`: the description now ends at "…and personalized
-    support." (dropped "to help you reach and maintain a healthy weight").
-- Left as is: "Physician-guided" and "medically supervised" (Kyle is confirming
-  with the client), every Peptide Therapy listing, the membership perk and
-  Sydney's bio. Gallery and testimonials needed no change. "We offer" and
-  keeping "lasting habits" were this chat's wording choices, shown to Bryan
-  before deploy.
-- Checks: `npm run astro check` passed (48 files, no errors) and `npm run build`
-  passed (107 pages); no removed phrase remains anywhere in `dist`. Local
-  browser look at the men's page only, one desktop width.
+- Assignment: ADA Calendar work item `9b3e6f2a-1d4c-4e87-a5b0-3c7f9e2d8a16`,
+  "816: remove \"Natural-Looking Results\" from both weight loss pages", booked
+  December 9, 2:00–2:15 PM Eastern.
+- Source: Gmail thread `1a23dc581c30bae4`. Willian asked on December 7 whether
+  to remove the card; Kyle OConnor replied the same day (message
+  `1a2510f7c80e9ee8`, item 5): "Yes, remove it on both weight loss pages."
+- Authorization: Bryan asked on December 9 to get the task done, then said
+  "Yes, deploy". No Calendar update was made and no message was sent.
+- Change (commit `df4f661`): `WhyChoose816.astro` gained an optional `omit`
+  prop (card titles to leave out) and uses a two-column grid when two cards
+  remain; `src/pages/services/[slug].astro` passes
+  `omit={["Natural-Looking Results"]}` for `weight-loss-women` and
+  `weight-loss-men` only. Every other page keeps all three cards, including
+  `/concerns/weight-gain/`. "Physician-Led Care" is untouched.
+- Checks: `npm run astro check` and `npm run build` passed (107 pages; pages
+  containing the card went from 90 to 88). Local browser check of the women's
+  page at 1280 wide and the men's page at 375 wide: two equal cards side by
+  side on desktop, stacked on mobile, no overflow, no console errors.
 - Publication: pushed to `main`; `npm run deploy` published Cloudflare Pages
-  deployment `81c8aa70` at `https://81c8aa70.816-med-spa.pages.dev` on
-  December 7, 2026. Rollback point: commit `f7a937e` and deployment `aae272d7`.
-- Live verification passed at `https://www.816medspa.com/` on December 7: the
-  three pages return 200, contain none of the removed phrases and show the new
-  wording; `/`, `/services/` and `/gallery/` return 200 and a made-up URL still
-  returns 404. Checked by fetching the HTML, not in a browser or on a phone.
-- Still open: Willian's replacement copy, to go in once Kyle approves it; the
-  before-and-after email to Kyle and Willian (not drafted or sent); medication
-  names stay off until the client's provider gives a written yes. Similar
-  outcome wording on other services ("Clinically proven for hyperhidrosis",
-  "permanently reduce hair") is outside this task and unchanged.
-- Portability: `ada-context resolve --folder` returns no match for this folder,
-  so no shared begin/checkpoint was recorded.
-- Status: December 7 portion deployed and live-verified; the task stays open
-  for the replacement copy.
-- Previous assignments, all complete, deployed and live-verified: real 404s for
+  deployment `c2b80531` on December 9, 2026. Rollback point: commit `7d64040`
+  and deployment `81c8aa70`.
+- Live verification passed December 9 by fetching the HTML: both weight-loss
+  pages return 200 without the card and with the other two cards; Weight Gain
+  and Lip Filler still show it.
+- Reply: unsent Gmail draft `r4148057054812483371` on the thread, to Kyle and
+  Willian with Nick copied, with the before and after.
+- Still open on the wider weight-loss work: Willian's replacement copy
+  (December 7, message `1a2510b2c442886f`) is held until the client's provider
+  confirms it in writing; Kyle also asked to confirm the Westport location,
+  apply the men's-page FAQ fixes to the women's page where the same lines
+  exist, and reword one of the two identical intros. "Physician-guided" and the
+  Physician-Led Care card are still with Kyle. Medication names stay off.
+- Portability: this folder is not registered in the shared workflow library, so
+  no shared begin/checkpoint was recorded.
+- Status: complete, deployed and live-verified.
+- Previous assignment, December 7 (ADA item
+  `a3249366-d4c1-4d71-ab61-717574c7347e`): outcome wording removed from the
+  Women's, Men's and Weight Gain pages; commit `3d514ed`, deployment
+  `81c8aa70`, live-verified; the before-and-after email was sent December 7
+  (message `1a25104419dca9a0`).
+- Earlier assignments, all complete, deployed and live-verified: real 404s for
   unknown URLs (ADA item `ecd949ad-6c67-4dd0-a6bc-ec64504540d4`, December 4,
   commits `d303247` and `f7a937e`; unknown URLs now return 404 and the
   repository has no redirect map for the previous website's URLs); mobile Book
