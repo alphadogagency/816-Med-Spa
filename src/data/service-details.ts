@@ -573,43 +573,87 @@ export const serviceDetails: Record<string, ServiceDetail> = {
   // ─── Wellness ──────────────────────────────────────────────────────
   "weight-loss-women": {
     benefits: [
-      "Physician-guided, personalized program",
-      "Addresses hormones and metabolism",
+      "Medical provider-guided, personalized care",
+      "Supportive, judgment-free environment",
+      "Collaborative treatment planning and shared decision-making",
+      "Built around your health, lifestyle and goals",
+      "Convenient in-office and telehealth appointments",
+      "Medication delivered directly to your home",
+      "At-home medication administration",
       "Ongoing support and monitoring",
+      "Long-term weight management and maintenance support",
     ],
     howItWorks: [
       "A consultation and health assessment",
-      "A personalized plan with modern therapies",
+      "A personalized treatment plan developed together",
       "Regular check-ins to monitor progress",
       "Adjustments to keep you on track",
     ],
     faqs: [
       {
         q: "How is this different from fad diets?",
-        a: "It's medically supervised and tailored to your body, addressing root causes rather than quick fixes.",
+        a: "Rather than following a restrictive or one-size-fits-all diet, medical weight management takes an individualized approach to your health. Your provider works with you to understand your challenges, explore medically appropriate treatment options and develop a realistic plan that fits your lifestyle. Ongoing support allows us to make adjustments together throughout your journey.",
       },
       {
         q: "Will I keep the weight off?",
-        a: "Our focus is on sustainable habits and ongoing support.",
+        a: "While everyone's body responds differently and individual results vary, our goal is to support you beyond your initial weight loss. As you approach your goals, you and your provider will discuss sustainable habits, ongoing support and personalized maintenance strategies to help you maintain your progress.",
+      },
+      {
+        q: "What if I'm not sure whether medical weight loss is right for me?",
+        a: "You don't need to have all the answers before scheduling a consultation. Whether you're just beginning to explore your options, have struggled with weight management in the past or are looking for support maintaining your progress, we're here to help. Your consultation is an opportunity to discuss your concerns, ask questions and explore what options may be appropriate for you in a supportive, judgment-free environment.",
+      },
+      {
+        q: "Do you offer telehealth appointments?",
+        a: "Yes! We offer both in-office and telehealth appointments to make medical weight management more accessible and convenient. When clinically appropriate, you can meet with your provider, discuss your progress and receive ongoing support from the comfort of your home. Your provider will discuss any necessary lab work or in-person assessments with you.",
+      },
+      {
+        q: "Do I need to come into the office every week for my injections?",
+        a: "No! Prescribed weight loss medications can be shipped directly to your home, allowing you to administer your medication at home without the need for routine weekly office visits. Your provider will guide you through proper medication administration, dosing and storage before beginning treatment. With both in-office and telehealth follow-up appointments available, you'll continue to receive personalized guidance and ongoing support throughout your weight management journey.",
       },
     ],
   },
   "weight-loss-men": {
     benefits: [
-      "Physician-guided program",
-      "Personalized to your metabolism",
-      "Ongoing monitoring and support",
+      "Medical provider-guided, personalized care",
+      "Supportive, judgment-free environment",
+      "Collaborative treatment planning and shared decision-making",
+      "Built around your health, lifestyle and goals",
+      "Convenient in-office and telehealth appointments",
+      "Medication delivered directly to your home",
+      "At-home medication administration",
+      "Ongoing support and monitoring",
+      "Long-term weight management and maintenance support",
     ],
     howItWorks: [
       "A consultation and health assessment",
-      "A tailored plan",
+      "A personalized treatment plan developed together",
       "Regular progress check-ins",
       "Adjustments as you progress",
     ],
     faqs: [
       {
+        q: "What happens at the first visit?",
+        a: "Your first visit is an opportunity to have an open, judgment-free conversation about your health and weight management goals. Your provider will review your health history, current medications and any necessary lab work while taking the time to understand your concerns. Together, you'll explore medically appropriate treatment options and discuss what a personalized plan could look like. You'll have the opportunity to ask questions and make an informed decision before beginning treatment.",
+      },
+      {
         q: "Is it safe?",
-        a: "The program is medically supervised and customized to your health throughout.",
+        a: "Your health and safety are central to every treatment decision. Your provider will review your medical history, current medications and any necessary lab results before recommending treatment. Potential benefits, risks, side effects and any medical considerations will be discussed so you feel informed and comfortable participating in decisions about your care. Regular follow-up visits allow us to monitor your response and make adjustments as needed.",
+      },
+      {
+        q: "Will I keep the weight off?",
+        a: "While everyone's body responds differently and individual results vary, our goal is to support you beyond your initial weight loss. As you approach your goals, you and your provider will discuss sustainable habits, ongoing support and personalized maintenance strategies to help you maintain your progress.",
+      },
+      {
+        q: "What if I'm not sure whether medical weight loss is right for me?",
+        a: "You don't need to have all the answers before scheduling a consultation. Whether you're just beginning to explore your options, have struggled with weight management in the past or are looking for support maintaining your progress, we're here to help. Your consultation is an opportunity to discuss your concerns, ask questions and explore what options may be appropriate for you in a supportive, judgment-free environment.",
+      },
+      {
+        q: "Do you offer telehealth appointments?",
+        a: "Yes! We offer both in-office and telehealth appointments to make medical weight management more accessible and convenient. When clinically appropriate, you can meet with your provider, discuss your progress and receive ongoing support from the comfort of your home. Your provider will discuss any necessary lab work or in-person assessments with you.",
+      },
+      {
+        q: "Do I need to come into the office every week for my injections?",
+        a: "No! Prescribed weight loss medications can be shipped directly to your home, allowing you to administer your medication at home without the need for routine weekly office visits. Your provider will guide you through proper medication administration, dosing and storage before beginning treatment. With both in-office and telehealth follow-up appointments available, you'll continue to receive personalized guidance and ongoing support throughout your weight management journey.",
       },
     ],
   },

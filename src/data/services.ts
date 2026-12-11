@@ -360,8 +360,8 @@ export const services: Service[] = [
     image: "/images/branding/weight-loss-women.jpg",
     intro: "A medically guided weight-loss program designed for women.",
     description: [
-      "Our weight-loss program for women combines clinical guidance with modern therapies tailored to female metabolism and hormones.",
-      "We offer personalized plans, ongoing monitoring, and care focused on how you feel as much as the number on the scale.",
+      "Medical weight loss for women at 816 Med Spa starts with a personalized consultation, available both in-office at our Kansas City location and through telehealth. Your licensed medical provider takes the time to understand your health history, current medications, lifestyle, previous weight loss experiences and personal goals. Together, you'll explore medically appropriate treatment options and develop an approach that best supports your individual needs.",
+      "Our goal is to provide a supportive, judgment-free environment where you feel comfortable asking questions and actively participating in decisions about your care. Regular follow-up visits allow you and your provider to review your progress and make adjustments together as your needs and goals evolve.",
     ],
   },
   {
@@ -372,8 +372,8 @@ export const services: Service[] = [
     image: "/images/branding/weight-loss-men.jpg",
     intro: "A medically guided weight-loss program designed for men.",
     description: [
-      "Our weight-loss program for men pairs clinical oversight with modern therapies.",
-      "Personalized plans and ongoing support help you build lasting habits.",
+      "Medical weight loss for men at 816 Med Spa starts with a personalized consultation, available both in-office at our Kansas City location and through telehealth. Your licensed medical provider takes the time to understand your health history, current medications, lifestyle, previous weight management experiences and personal goals. Together, you'll explore medically appropriate treatment options and determine an approach that is realistic for your lifestyle.",
+      "We believe weight management is a collaborative process. Through ongoing follow-up visits, you and your provider will review your progress, discuss any challenges and make informed decisions about your treatment plan together in a supportive, judgment-free environment.",
     ],
   },
   {
