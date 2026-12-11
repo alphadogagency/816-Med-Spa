@@ -2,43 +2,56 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Current assignment — December 9, 2026
+## Current assignment — December 11, 2026
 
-- Assignment: ADA Calendar work item `9b3e6f2a-1d4c-4e87-a5b0-3c7f9e2d8a16`,
-  "816: remove \"Natural-Looking Results\" from both weight loss pages", booked
-  December 9, 2:00–2:15 PM Eastern.
-- Source: Gmail thread `1a23dc581c30bae4`. Willian asked on December 7 whether
-  to remove the card; Kyle OConnor replied the same day (message
-  `1a2510f7c80e9ee8`, item 5): "Yes, remove it on both weight loss pages."
-- Authorization: Bryan asked on December 9 to get the task done, then said
-  "Yes, deploy". No Calendar update was made and no message was sent.
-- Change (commit `df4f661`): `WhyChoose816.astro` gained an optional `omit`
-  prop (card titles to leave out) and uses a two-column grid when two cards
-  remain; `src/pages/services/[slug].astro` passes
-  `omit={["Natural-Looking Results"]}` for `weight-loss-women` and
-  `weight-loss-men` only. Every other page keeps all three cards, including
-  `/concerns/weight-gain/`. "Physician-Led Care" is untouched.
-- Checks: `npm run astro check` and `npm run build` passed (107 pages; pages
-  containing the card went from 90 to 88). Local browser check of the women's
-  page at 1280 wide and the men's page at 375 wide: two equal cards side by
-  side on desktop, stacked on mobile, no overflow, no console errors.
-- Publication: pushed to `main`; `npm run deploy` published Cloudflare Pages
-  deployment `c2b80531` on December 9, 2026. Rollback point: commit `7d64040`
-  and deployment `81c8aa70`.
-- Live verification passed December 9 by fetching the HTML: both weight-loss
-  pages return 200 without the card and with the other two cards; Weight Gain
-  and Lip Filler still show it.
-- Reply: unsent Gmail draft `r4148057054812483371` on the thread, to Kyle and
-  Willian with Nick copied, with the before and after.
-- Still open on the wider weight-loss work: Willian's replacement copy
-  (December 7, message `1a2510b2c442886f`) is held until the client's provider
-  confirms it in writing; Kyle also asked to confirm the Westport location,
-  apply the men's-page FAQ fixes to the women's page where the same lines
-  exist, and reword one of the two identical intros. "Physician-guided" and the
-  Physician-Led Care card are still with Kyle. Medication names stay off.
+- Assignment: ADA Calendar work item `a3249366-d4c1-4d71-ab61-717574c7347e`,
+  "816: weight-loss content draft for provider review", booked Monday
+  December 14 (two 30-minute sessions); done early on December 11.
+- Source: Gmail thread `1a2513aac02629a0`, "Acts sites: what went live + a few
+  quick questions". Ashley Bosserman (816 office manager) sent wording from
+  816's nurse practitioner, Sydney, on December 11 (message
+  `1a265ee8a96aa013`); Willian Dos Santos replied the same day that we will
+  implement it (message `1a26648060422290`).
+- Authorization: Bryan said on December 11 that Willian is the project manager
+  and his confirmation is enough: Kyle does not need to review, Dr. Lucaci's
+  sign-off is not required, the two maintenance-related lines go in as Sydney
+  wrote them, and pages she did not mention are left alone. He then said "Yes,
+  please just deploy". No Calendar update was made and no message was sent.
+- Change (commit `cad32aa`, `src/data/services.ts` and
+  `src/data/service-details.ts`), Weight Loss for Women and Weight Loss for Men
+  only, in Sydney's words: new intro (split into two paragraphs to fit the
+  existing layout), nine benefits starting "Medical provider-guided,
+  personalized care", step 2 "A personalized treatment plan developed
+  together", and her FAQs (five on Women, six on Men, including telehealth and
+  weekly-visit questions). "Physician-guided" no longer appears on either page.
+- Not changed: `/concerns/weight-gain/` (still says "physician-guided" in one
+  FAQ), the "Physician-Led Care" card, and every other page. Ashley's
+  medication and peptide list was not added anywhere; she offered it as a
+  starting point for a future wellness section and flagged some items for FDA
+  status. No medication names are on the site.
+- Checks: `npm run astro check` and `npm run build` passed (107 pages). Local
+  browser check of the Women's page at 1280 wide and the Men's page at 375
+  wide: benefits and FAQs lay out cleanly, no overflow, no console errors.
+- Publication: pushed to `main`. The first `npm run deploy` failed because the
+  Wrangler login had expired; Bryan ran `npx wrangler login`, and the second
+  run published Cloudflare Pages deployment `ccfafce4` on December 11, 2026.
+  Rollback point: commit `e1a0b4d` and deployment `c2b80531`.
+- Live verification passed December 11 by fetching the HTML three times per
+  page: both pages return 200 with the new wording and no medication names.
+- Reply: unsent Gmail draft `r-7387467814281771007` to Willian on the thread.
+  It contains no links (the Gmail connector rewrites them); Bryan pastes any
+  link himself.
+- Still open: the follow-up task `6edba341-264c-46dd-abd1-3aa1a576e18e` (Kyle's
+  answer about the "Natural-Looking Results" card on Weight Gain; no reply as
+  of December 11) and any decision about the medication and peptide list.
 - Portability: this folder is not registered in the shared workflow library, so
   no shared begin/checkpoint was recorded.
 - Status: complete, deployed and live-verified.
+- Previous assignment, December 9 (ADA item
+  `9b3e6f2a-1d4c-4e87-a5b0-3c7f9e2d8a16`): "Natural-Looking Results" card
+  removed from the two weight-loss pages via the `omit` prop on
+  `WhyChoose816.astro`; commit `df4f661`, deployment `c2b80531`,
+  live-verified; reply sent December 9 (message `1a25b87c5903b49e`).
 - Previous assignment, December 7 (ADA item
   `a3249366-d4c1-4d71-ab61-717574c7347e`): outcome wording removed from the
   Women's, Men's and Weight Gain pages; commit `3d514ed`, deployment
