@@ -4,9 +4,11 @@ interface Props {
   class?: string;
   // Card titles to leave out on this page (e.g. the weight-loss service pages).
   omit?: string[];
+  // Replacement headings for this page, keyed by the default card title.
+  titles?: Record<string, string>;
 }
 
-const { class: className = "bg-bone", omit = [] } = Astro.props;
+const { class: className = "bg-bone", omit = [], titles = {} } = Astro.props;
 
 const allReasons = [
   {
@@ -26,7 +28,9 @@ const allReasons = [
   },
 ];
 
-const reasons = allReasons.filter((reason) => !omit.includes(reason.title));
+const reasons = allReasons
+  .filter((reason) => !omit.includes(reason.title))
+  .map((reason) => ({ ...reason, title: titles[reason.title] ?? reason.title }));
 const gridCols = reasons.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
 ---
 

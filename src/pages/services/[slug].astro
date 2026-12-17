@@ -18,10 +18,11 @@ export function getStaticPaths() {
 const { service } = Astro.props;
 const janeAppUrl = "https://816medspa.janeapp.com/";
 
-// The weight-loss pages leave out the aesthetics-focused "Natural-Looking Results" card.
-const whyOmit = ["weight-loss-women", "weight-loss-men"].includes(service.slug)
-  ? ["Natural-Looking Results"]
-  : [];
+// The weight-loss pages leave out the aesthetics-focused "Natural-Looking Results" card
+// and use "Medical Provider-Led Care" to match the provider's wording.
+const isWeightLoss = ["weight-loss-women", "weight-loss-men"].includes(service.slug);
+const whyOmit = isWeightLoss ? ["Natural-Looking Results"] : [];
+const whyTitles: Record<string, string> = isWeightLoss ? { "Physician-Led Care": "Medical Provider-Led Care" } : {};
 
 const galleryResults = {
   ipl: {
@@ -277,7 +278,7 @@ const bgOf = (key: string) =>
     )}
 
     {/* Why 816 */}
-    <WhyChoose816 class={bgOf("why")} omit={whyOmit} />
+    <WhyChoose816 class={bgOf("why")} omit={whyOmit} titles={whyTitles} />
 
     {/* FAQ */}
     {detail && detail.faqs.length > 0 && (

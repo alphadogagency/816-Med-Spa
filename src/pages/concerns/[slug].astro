@@ -18,6 +18,12 @@ export function getStaticPaths() {
 const { concern } = Astro.props;
 const janeAppUrl = "https://816medspa.janeapp.com/";
 
+// Weight Gain matches the weight-loss service pages: no "Natural-Looking Results" card,
+// and "Medical Provider-Led Care" as the first card's heading.
+const isWeightGain = concern.slug === "weight-gain";
+const whyOmit = isWeightGain ? ["Natural-Looking Results"] : [];
+const whyTitles: Record<string, string> = isWeightGain ? { "Physician-Led Care": "Medical Provider-Led Care" } : {};
+
 const detail = concernDetails[concern.slug];
 const steps = processByCategory[concern.category] ?? [];
 
@@ -252,7 +258,7 @@ const bgOf = (key: string) =>
     )}
 
     {/* Why 816 */}
-    <WhyChoose816 class={bgOf("why")} />
+    <WhyChoose816 class={bgOf("why")} omit={whyOmit} titles={whyTitles} />
 
     {/* FAQ */}
     {detail && detail.faqs.length > 0 && (

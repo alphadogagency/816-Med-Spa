@@ -805,11 +805,11 @@ export const concernDetails: Record<string, ConcernDetail> = {
     faqs: [
       {
         q: "How is medical weight loss different from a diet?",
-        a: "It's physician-guided and personalized, combining modern therapies, monitoring, and support to address the root causes — not just willpower.",
+        a: "It's medical provider-guided and personalized, combining modern therapies, monitoring, and support to address the root causes — not just willpower.",
       },
       {
         q: "Is it safe?",
-        a: "Our programs are medically supervised and tailored to your health, with ongoing oversight throughout.",
+        a: "Your health and safety are central to every treatment decision. Your provider will review your medical history, current medications and any necessary lab results before recommending treatment. Potential benefits, risks, side effects and any medical considerations will be discussed so you feel informed and comfortable participating in decisions about your care. Regular follow-up visits allow us to monitor your response and make adjustments as needed.",
       },
     ],
   },
