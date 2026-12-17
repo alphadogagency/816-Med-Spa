@@ -2,51 +2,45 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Current assignment — December 11, 2026
+## Current assignment — December 17, 2026
 
-- Assignment: ADA Calendar work item `a3249366-d4c1-4d71-ab61-717574c7347e`,
-  "816: weight-loss content draft for provider review", booked Monday
-  December 14 (two 30-minute sessions); done early on December 11.
-- Source: Gmail thread `1a2513aac02629a0`, "Acts sites: what went live + a few
-  quick questions". Ashley Bosserman (816 office manager) sent wording from
-  816's nurse practitioner, Sydney, on December 11 (message
-  `1a265ee8a96aa013`); Willian Dos Santos replied the same day that we will
-  implement it (message `1a26648060422290`).
-- Authorization: Bryan said on December 11 that Willian is the project manager
-  and his confirmation is enough: Kyle does not need to review, Dr. Lucaci's
-  sign-off is not required, the two maintenance-related lines go in as Sydney
-  wrote them, and pages she did not mention are left alone. He then said "Yes,
-  please just deploy". No Calendar update was made and no message was sent.
-- Change (commit `cad32aa`, `src/data/services.ts` and
-  `src/data/service-details.ts`), Weight Loss for Women and Weight Loss for Men
-  only, in Sydney's words: new intro (split into two paragraphs to fit the
-  existing layout), nine benefits starting "Medical provider-guided,
-  personalized care", step 2 "A personalized treatment plan developed
-  together", and her FAQs (five on Women, six on Men, including telehealth and
-  weekly-visit questions). "Physician-guided" no longer appears on either page.
-- Not changed: `/concerns/weight-gain/` (still says "physician-guided" in one
-  FAQ), the "Physician-Led Care" card, and every other page. Ashley's
-  medication and peptide list was not added anywhere; she offered it as a
-  starting point for a future wellness section and flagged some items for FDA
-  status. No medication names are on the site.
+- Assignment: four copy updates Willian Dos Santos (project manager) emailed
+  Bryan on December 17, subject "816 weight loss & Weight Gain pages: copy
+  updates". Bryan shared it as a screenshot; the Gmail message ID and any ADA
+  Calendar item were not looked up.
+- Authorization: Bryan said "Make the edits", then "Yes, deploy" on December
+  17. No Calendar update was made and no message was drafted or sent.
+- Change (commit `c25e56a`): on `/concerns/weight-gain/`, "physician-guided"
+  became "medical provider-guided" in the diet FAQ, the "Is it safe?" answer
+  now matches the live Men's weight-loss answer word for word (Willian's pasted
+  text differed slightly; Bryan accepted using the live one), and the
+  "Natural-Looking Results" card is removed. On Weight Gain and both
+  weight-loss pages the first card's heading is "Medical Provider-Led Care"
+  via a new `titles` prop on `WhyChoose816.astro`; the sentence under it
+  (naming Dr. Lucaci) is unchanged.
+- Not changed: every other page keeps "Physician-Led Care" and the
+  "Natural-Looking Results" card. "Peptide Therapy" is left as is; Willian
+  said that one is still open. No medication names are on the site.
 - Checks: `npm run astro check` and `npm run build` passed (107 pages). Local
-  browser check of the Women's page at 1280 wide and the Men's page at 375
-  wide: benefits and FAQs lay out cleanly, no overflow, no console errors.
-- Publication: pushed to `main`. The first `npm run deploy` failed because the
-  Wrangler login had expired; Bryan ran `npx wrangler login`, and the second
-  run published Cloudflare Pages deployment `ccfafce4` on December 11, 2026.
-  Rollback point: commit `e1a0b4d` and deployment `c2b80531`.
-- Live verification passed December 11 by fetching the HTML three times per
-  page: both pages return 200 with the new wording and no medication names.
-- Reply: unsent Gmail draft `r-7387467814281771007` to Willian on the thread.
-  It contains no links (the Gmail connector rewrites them); Bryan pastes any
-  link himself.
-- Still open: the follow-up task `6edba341-264c-46dd-abd1-3aa1a576e18e` (Kyle's
-  answer about the "Natural-Looking Results" card on Weight Gain; no reply as
-  of December 11) and any decision about the medication and peptide list.
+  browser check of Weight Gain at 1280 wide and the Women's page at 375 wide.
+- Publication: pushed to `main`; Cloudflare Pages deployment `6bd191a9` on
+  December 17, 2026. Rollback point: commit `e762741`, deployment `ccfafce4`.
+- Live verification passed December 17 by fetching the HTML three times per
+  page: the three pages return 200 with the new wording; Hair Loss, checked as
+  an unchanged page, still has the original cards.
+- This settles follow-up task `6edba341-264c-46dd-abd1-3aa1a576e18e` (the
+  Weight Gain card); its Calendar booking was not touched.
+- Still open: Willian asked to be told when it is live (no reply drafted yet),
+  the "Peptide Therapy" listing, and the medication and peptide list.
 - Portability: this folder is not registered in the shared workflow library, so
   no shared begin/checkpoint was recorded.
 - Status: complete, deployed and live-verified.
+- Previous assignment, December 11 (ADA item
+  `a3249366-d4c1-4d71-ab61-717574c7347e`, Gmail thread `1a2513aac02629a0`):
+  nurse practitioner Sydney's wording applied to the two weight-loss pages
+  (intro, nine benefits, step 2, FAQs); commit `cad32aa`, deployment
+  `ccfafce4`, live-verified. Willian's confirmation as project manager is
+  enough for these edits; Kyle and Dr. Lucaci do not need to review.
 - Previous assignment, December 9 (ADA item
   `9b3e6f2a-1d4c-4e87-a5b0-3c7f9e2d8a16`): "Natural-Looking Results" card
   removed from the two weight-loss pages via the `omit` prop on
